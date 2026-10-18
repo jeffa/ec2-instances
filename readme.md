@@ -45,7 +45,7 @@ This is my starter kit for launching any number of Linux flavors for the purpose
 
 * After running Ansible you should be able to use Docker and access the web server running on port 80. Terraform generates a complete `ansible-hosts` inventory from the selected instances. Docker and nginx are separate playbooks, and each can be limited to compatible hosts.
 
-* The default instance type is the free `t2.micro` but I recommend to always be in the habit of immediately destroying the instance(s) rather than leaving them running unattended.
+* The default instance type is `t2.micro`. Select a larger type for workloads that need more memory or CPU, such as `t3.small`. Always be in the habit of immediately destroying test instances rather than leaving them running unattended.
 
 Currently supports the following:
   * AWS Linux
@@ -80,7 +80,27 @@ terraform plan -out=run.me
 # specify one or more servers
 terraform plan -var 'servers=["ubuntu"]'
 terraform plan -var 'servers=["red_hat","debian"]'
+
+# select a larger instance type for the selected servers
+terraform plan \
+  -var 'servers=["ubuntu"]' \
+  -var 'instance_type=t3.small' \
+  -out=run.tfplan
 ```
+
+The `instance_type` variable is applied to every server selected by `servers`. The
+default remains `t2.micro`; override it per plan when a workload needs more capacity:
+
+```bash
+terraform plan \
+  -var 'instance_type=t3.small' \
+  -out=run.tfplan
+
+terraform apply run.tfplan
+```
+
+Review the plan before applying. Changing the size of an existing EC2 instance may
+require AWS to stop and start that instance, which can interrupt its service.
 
 Runbook Example 
 ---------------

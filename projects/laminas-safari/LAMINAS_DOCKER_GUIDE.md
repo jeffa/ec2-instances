@@ -48,7 +48,10 @@ Use the existing Terraform project with one Ubuntu server:
 ```bash
 terraform init
 terraform validate
-terraform plan -var='servers=["ubuntu"]' -out=run.tfplan
+terraform plan \
+  -var='servers=["ubuntu"]' \
+  -var='instance_type=t3.small' \
+  -out=run.tfplan
 terraform apply run.tfplan
 terraform output
 ```
